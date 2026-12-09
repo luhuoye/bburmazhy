@@ -1,2 +1,0 @@
-# YiTrans-ddopmago-
-YiTrans（ddopmago）
