@@ -1,0 +1,9 @@
+PyMuPDF>=1.24.0
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+Pillow>=10.2.0
+PySide6>=6.6.0
+rapidocr-onnxruntime>=1.3.18
+pytesseract>=0.3.10
+pandas>=2.2.0
+pytest>=8.0.0
