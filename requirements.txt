@@ -1,6 +1,0 @@
-PySide6>=6.6,<7
-PyMuPDF>=1.23
-opencv-python>=4.8
-Pillow>=10
-numpy>=1.24
-pytesseract>=0.3.10
