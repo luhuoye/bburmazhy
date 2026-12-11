@@ -1,0 +1,39 @@
+name: Build Windows Software (Non-Commercial)
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: |
+          pytest -q
+
+      - name: Build standalone Windows executable with embedded Python
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --icon "assets/A35D_ꍝ_001_1796952588078.ico" --add-data "assets/A35D_ꍝ_001_1796952588078.png;assets" --name bburmazhy_v1.0.1 main_gui.py
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bburmazhy-windows-v1.0.1
+          path: dist/bburmazhy_v1.0.1.exe
